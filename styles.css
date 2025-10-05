@@ -1,0 +1,24 @@
+:root {
+  --bg: #0a192f;
+  --card: #112240;
+  --accent: #64ffda;
+  --danger: #ff4b5c;
+  --success: #4caf50;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;overflow:hidden;}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#112240;box-shadow:0 2px 6px rgba(0,0,0,0.5);}
+.btn{background:var(--card);color:#fff;border:0;padding:8px 12px;margin:2px;border-radius:6px;cursor:pointer;transition:all 0.2s;}
+.btn:hover{background:var(--accent);color:#000;}
+.layout{display:grid;grid-template-columns:260px 1fr 260px;height:calc(100vh - 60px);}
+.panel{background:var(--card);padding:12px;border-radius:8px;overflow-y:auto;}
+.map,.three{height:100%;border-radius:8px;}
+.hidden{display:none;}
+footer{padding:10px;text-align:center;color:#aaa;background:#112240;position:absolute;bottom:0;width:100%;}
+ul{list-style:none;}
+ /* map and three sizes */
+.map { width: 100%; height: 100%; min-height: 420px; border-radius:8px; }
+.three { width: 100%; height: 100%; min-height: 420px; border-radius:8px; background: linear-gradient(#071728, #0b2340); }
+
+/* telemetry panel small */
+#telemetry { font-family: monospace; font-size: 11px; color: #d6faff; white-space: pre-wrap; max-height: 140px; overflow:auto; padding:6px; background: rgba(0,0,0,0.12); border-radius:6px;}

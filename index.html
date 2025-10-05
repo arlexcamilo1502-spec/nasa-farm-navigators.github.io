@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>🚜 NASA Farm Navigators</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Librerías -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/PointerLockControls.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🌍 NASA Farm Navigators</h1>
+    <nav>
+      <button id="btnMap" class="btn">🌍 Mapa</button>
+      <button id="btn3D" class="btn">🚜 Tractor</button>
+      <button id="btnCabin" class="btn">🎥 Cabina</button>
+      <button id="btnExport" class="btn">📑 Reporte</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left">
+      <h2>Tractor</h2>
+      <p>Velocidad: <span id="speed">0</span> km/h</p>
+      <p>Combustible: <span id="fuel">100</span> L</p>
+      <h3>Herramientas</h3>
+      <div id="tools">
+        <button class="btn small" data-tool="seed">🌱 Sembrar</button>
+        <button class="btn small" data-tool="water">💧 Regar</button>
+        <button class="btn small" data-tool="fert">🌾 Fertilizar</button>
+        <button class="btn small" data-tool="harvest">🚜 Cosechar</button>
+      </div>
+      <h3>Misiones</h3>
+      <ul id="missions"></ul>
+      <p>Puntos: <span id="points">0</span></p>
+      <p>Nivel: <span id="level">1</span></p>
+    </aside>
+
+    <section class="panel center">
+      <div id="mapContainer" class="map"></div>
+      <div id="threeContainer" class="three hidden"></div>
+    </section>
+
+    <aside class="panel right">
+      <h3>Zona Seleccionada</h3>
+      <p>ID: <span id="zoneId">—</span></p>
+      <p>Cultivo: <span id="zoneCrop">—</span></p>
+      <p>NDVI: <span id="zoneNDVI">—</span></p>
+      <p>Humedad: <span id="zoneMoist">—</span></p>
+      <canvas id="ndviChart"></canvas>
+      <canvas id="moistChart"></canvas>
+    </aside>
+  </main>
+
+  <footer class="footer">🚀 NASA Space Apps 2025</footer>
+
+  <script src="utils.js"></script>
+  <script src="nasa_api.js"></script>
+  <script src="charts.js"></script>
+  <script src="gamification.js"></script>
+  <script src="tractor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
